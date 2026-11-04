@@ -977,15 +977,23 @@ var imageCounter = {{ $existingImages->count() ?: 1 }};
 
 		if($.trim($('#haveEster').val())=='دارد')
 			$('#kindOfEster').removeAttr('disabled');
+			$('#e_kindOfEster').removeAttr('disabled');
+			$('#ar_kindOfEster').removeAttr('disabled');
 
 		$('#haveEster').change(function(){
 			$('#kindOfEster').val("");
+			$('#e_kindOfEster').val("");
+			$('#ar_kindOfEster').val("");
 			if($.trim($(this).children(":selected").attr('value'))=='دارد'){
 				$('#kindOfEster').removeAttr('disabled');
+				$('#e_kindOfEster').removeAttr('disabled');
+				$('#ar_kindOfEster').removeAttr('disabled');
 			}
 
 			else
 				$('#kindOfEster').attr('disabled','disabled');
+				$('#e_kindOfEster').attr('disabled','disabled');
+				$('#ar_kindOfEster').attr('disabled','disabled');
 		});
 
 		$('.addPrice').click(function(){

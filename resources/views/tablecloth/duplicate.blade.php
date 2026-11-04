@@ -957,16 +957,26 @@
             });
 
 
-            if ($.trim($('#haveEster').val()) == 'دارد')
-                $('#kindOfEster').removeAttr('disabled');
-
-            $('#haveEster').change(function() {
-                $('#kindOfEster').val("");
-                if ($.trim($(this).children(":selected").attr('value')) == 'دارد') {
-                    $('#kindOfEster').removeAttr('disabled');
-                } else
-                    $('#kindOfEster').attr('disabled', 'disabled');
-            });
+            if($.trim($('#haveEster').val())=='دارد')
+		    	$('#kindOfEster').removeAttr('disabled');
+		    	$('#e_kindOfEster').removeAttr('disabled');
+		    	$('#ar_kindOfEster').removeAttr('disabled');
+            
+		    $('#haveEster').change(function(){
+		    	$('#kindOfEster').val("");
+		    	$('#e_kindOfEster').val("");
+		    	$('#ar_kindOfEster').val("");
+		    	if($.trim($(this).children(":selected").attr('value'))=='دارد'){
+		    		$('#kindOfEster').removeAttr('disabled');
+		    		$('#e_kindOfEster').removeAttr('disabled');
+		    		$('#ar_kindOfEster').removeAttr('disabled');
+		    	}
+            
+		    	else
+		    		$('#kindOfEster').attr('disabled','disabled');
+		    		$('#e_kindOfEster').attr('disabled','disabled');
+		    		$('#ar_kindOfEster').attr('disabled','disabled');
+		    });
 
             // if($.trim($('.offType').val())=='درصد' || $.trim($('.offType').val())== 'مبلغ' )
             // $(this).parents(".col-md-5").parent(".row").find(".offPrice").removeAttr('disabled');
