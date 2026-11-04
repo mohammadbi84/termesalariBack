@@ -306,7 +306,7 @@
 
                         <div class="form-group">
                             <label for="kindOfEster">جنس آستر</label>
-                            <input disabled="disabled" type="text" name="kindOfEster" id="kindOfEster"
+                            <input type="text" name="kindOfEster" id="kindOfEster"
                                 class="form-control @error('kindOfEster') is-invalid @enderror"
                                 placeholder="مثلاً ساتن مرغوب" value="{{ old('kindOfEster', $bedcover->kindOfEster) }}">
                             @error('kindOfEster')
@@ -315,7 +315,7 @@
                         </div>
                         <div class="form-group">
                             <label for="e_kindOfEster">جنس آستر انگلیسی</label>
-                            <input disabled="disabled" type="text" name="e_kindOfEster" id="e_kindOfEster"
+                            <input type="text" name="e_kindOfEster" id="e_kindOfEster"
                                 class="form-control @error('e_kindOfEster') is-invalid @enderror"
                                 placeholder="مثلاً ساتن مرغوب"
                                 value="{{ old('e_kindOfEster', $bedcover->e_kindOfEster) }}">
@@ -325,7 +325,7 @@
                         </div>
                         <div class="form-group">
                             <label for="ar_kindOfEster">جنس آستر عربی</label>
-                            <input disabled="disabled" type="text" name="ar_kindOfEster" id="ar_kindOfEster"
+                            <input type="text" name="ar_kindOfEster" id="ar_kindOfEster"
                                 class="form-control @error('ar_kindOfEster') is-invalid @enderror"
                                 placeholder="مثلاً ساتن مرغوب"
                                 value="{{ old('ar_kindOfEster', $bedcover->ar_kindOfEster) }}">
@@ -958,27 +958,6 @@
                 }
                 return false;
             });
-
-            if($.trim($('#haveEster').val())=='دارد')
-		    	$('#kindOfEster').removeAttr('disabled');
-		    	$('#e_kindOfEster').removeAttr('disabled');
-		    	$('#ar_kindOfEster').removeAttr('disabled');
-            
-		    $('#haveEster').change(function(){
-		    	$('#kindOfEster').val("");
-		    	$('#e_kindOfEster').val("");
-		    	$('#ar_kindOfEster').val("");
-		    	if($.trim($(this).children(":selected").attr('value'))=='دارد'){
-		    		$('#kindOfEster').removeAttr('disabled');
-		    		$('#e_kindOfEster').removeAttr('disabled');
-		    		$('#ar_kindOfEster').removeAttr('disabled');
-		    	}
-            
-		    	else
-		    		$('#kindOfEster').attr('disabled','disabled');
-		    		$('#e_kindOfEster').attr('disabled','disabled');
-		    		$('#ar_kindOfEster').attr('disabled','disabled');
-		    });
 
             $('.addPrice').click(function() {
                 event.preventDefault();
