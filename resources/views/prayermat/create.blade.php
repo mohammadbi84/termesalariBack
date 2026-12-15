@@ -535,6 +535,9 @@
                     @error('images')
                         <div class="invalid-feedback d-block">{{ $message }}</div>
                     @enderror
+                    @error('images.*')
+                        <div class="invalid-feedback d-block">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group">

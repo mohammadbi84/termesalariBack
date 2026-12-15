@@ -413,6 +413,7 @@ class PaymentController extends Controller
             Auth::login($user, true);
             return redirect()->route('cart.factor', [$order]);
         } catch (InvalidPaymentException $exception) {
+            log($exception->getMessage());
             /**
                 when payment is not verified, it will throw an exception.
                 We can catch the exception to handle invalid payments.

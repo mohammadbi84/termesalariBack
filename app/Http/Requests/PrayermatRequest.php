@@ -28,7 +28,7 @@ class PrayermatRequest extends FormRequest
             // 'title' => 'string' ,
             'category_id' => 'required' ,
             'design_id' => 'required' ,
-            'design_color_id' => 'required' ,
+            'color_id' => 'required' ,
             'dimensions' => 'required' ,
             'weight' => 'required' ,
             'kind' => 'required' ,

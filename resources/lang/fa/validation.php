@@ -101,7 +101,7 @@ return array(
     | specify a specific custom language line for a given attribute rule.
     |
     */
-    
+
 
     'custom' => array(
 
@@ -170,6 +170,7 @@ return array(
         "conditions" => "پذیرش شرایط عضویت" ,
         "category_id" => "دسته بندی محصول" ,
         "design_id" => "عنوان طرح" ,
+        "color_id" => "رنگ محصول" ,
         "design_color_id" => "رنگ محصول" ,
         "contains" => "" ,
         "dimensions" => "ابعاد محصول" ,
@@ -201,6 +202,7 @@ return array(
         "type" => "نوع محصول" ,
         "tags" => "برچسب" ,
         "images" => "تصاویر محصول" ,
+        "images.*" => "تصاویر محصول" ,
         "quantity" => "میزان موجودی محصول" ,
         "description" => "توضیحات" ,
         "haveEster" => "ویژگی آستر" ,
