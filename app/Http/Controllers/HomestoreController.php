@@ -15,7 +15,11 @@ use App\Slideshow;
 use App\Category;
 use App\CertificateSection;
 use App\Client;
+use App\Color;
+use App\ColorDesign;
 use App\Comment;
+use App\Design;
+use App\Fabric;
 use App\Generation;
 use App\Mainvideo;
 use App\MissionSection;
@@ -24,6 +28,7 @@ use App\Popup;
 use App\Prayermat;
 use App\ProductAuthenticitySection;
 use App\TrustSection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 
 class HomestoreController extends Controller
@@ -62,22 +67,7 @@ class HomestoreController extends Controller
 
         // return $amazings;
 
-        $newestProducts = Orderitem::with('orderitemable')
-            ->select(DB::raw('sum(count) as sum, orderitemable_id, orderitemable_type'))
-            ->groupBy('orderitemable_id', 'orderitemable_type')
-            ->latest()
-            ->take(20)
-            ->get();
-
-        $newestProducts = $newestProducts->filter(function ($item) {
-            // dd($item);
-            if ($item->orderitemable == null) {
-                return false;
-            } else if ($item->orderitemable->visibility == 0) {
-                return false;
-            } else
-                return true;
-        });
+        $newestProducts = $this->getNewestProducts(20);
 
         $allSermeh = Category::where('title', 'like', '%سرمه%')
             ->get();
@@ -170,6 +160,82 @@ class HomestoreController extends Controller
             ->with('specials', $specials)
             ->with('amazings', $amazings);
     }
+
+    private function productModels()
+    {
+        return [
+            Tablecloth::class,
+            Pillow::class,
+            Prayermat::class,
+            Bedcover::class,
+            Fabric::class,
+            // Shoe::class,
+        ];
+    }
+
+    private function productRelations()
+    {
+        return [
+            'category',
+            'color_design.design',
+            'color_design.color',
+            'images',
+            'prices',
+            'comments',
+            'favorites',
+            'orderitems',
+            'grades',
+        ];
+    }
+
+    private function getNewestProducts($limit = 20)
+    {
+        $products = collect();
+
+        foreach ($this->productModels() as $modelClass) {
+            $items = $modelClass::query()
+                ->where('visibility', 1)
+                ->with($this->productRelations())
+                ->latest('created_at')
+                ->take($limit)
+                ->get();
+
+            foreach ($items as $item) {
+                // برای اینکه در بلید بتوانی مثل قبل $product->sum داشته باشی
+                $item->setAttribute('sum', $item->orderitems->sum('count'));
+                $item->setAttribute('product_model', $modelClass);
+            }
+
+            $products = $products->merge($items);
+        }
+
+        return $products
+            ->sortByDesc('created_at')
+            ->take($limit)
+            ->values();
+    }
+
+    private function finalPrice($product)
+    {
+        $price = $product->prices->where('local', 'تومان')->first();
+
+        if (!$price) {
+            return 0;
+        }
+
+        if ($price->offPrice > 0) {
+            if ($price->offType == 'مبلغ') {
+                return $price->price - $price->offPrice;
+            }
+
+            if ($price->offType == 'درصد') {
+                return $price->price - ($price->price * ($price->offPrice / 100));
+            }
+        }
+
+        return $price->price;
+    }
+
     public function index3()
     {
         return 'hiii';
@@ -207,5 +273,163 @@ class HomestoreController extends Controller
 
         $clients = Client::all();
         return view('about', compact('agencies', 'grouped', 'generations', 'mission', 'productAuthentication', 'certificateSection', 'trusrSection', 'comments', 'clients'));
+    }
+
+    public function allProducts(Request $request)
+    {
+        $categories = Category::where('active', 1)
+            ->whereIn('model', $this->productModels())
+            ->get();
+
+        $designIds = ColorDesign::pluck('design_id')->unique();
+        $colorIds = ColorDesign::pluck('color_id')->unique();
+
+        $designs = Design::whereIn('id', $designIds)->where('active', 1)->get();
+        $colors = Color::whereIn('id', $colorIds)->get();
+
+        $products = $this->getFilteredProducts($request);
+
+        $selectedCategories = (array) $request->categories;
+        $inStock = $request->stock == 1;
+        $sort = $request->sort ?? 'newest';
+        $view = $request->view ?? 'grid';
+        $minPrice = $request->minPrice;
+        $maxPrice = $request->maxPrice;
+        $searchTerm = $request->search ?? '';
+
+        return view('shop.products-all', compact(
+            'products',
+            'categories',
+            'designs',
+            'colors',
+            'selectedCategories',
+            'inStock',
+            'sort',
+            'view',
+            'minPrice',
+            'maxPrice',
+            'searchTerm'
+        ));
+    }
+
+    public function productsFilter(Request $request)
+    {
+        $products = $this->getFilteredProducts($request);
+
+        return response()->json([
+            'html' => view('tablecloth.partials.products', ['tablecloths' => $products])->render(),
+        ]);
+    }
+
+    private function getFilteredProducts(Request $request)
+    {
+        $products = collect();
+
+        foreach ($this->productModels() as $modelClass) {
+            $query = $modelClass::query()
+                ->where('visibility', 1)
+                ->with($this->productRelations());
+
+            if ($request->filled('search')) {
+                $search = trim($request->search);
+
+                $query->where(function ($q) use ($search) {
+                    $q->whereHas('category', function ($q2) use ($search) {
+                        $q2->where('title', 'LIKE', "%{$search}%");
+                    })
+                        ->orWhereHas('color_design.design', function ($q2) use ($search) {
+                            $q2->where('title', 'LIKE', "%{$search}%");
+                        })
+                        ->orWhereHas('color_design.color', function ($q2) use ($search) {
+                            $q2->where('color', 'LIKE', "%{$search}%");
+                        });
+                });
+            }
+
+            if ($request->filled('categories')) {
+                $query->whereIn('category_id', (array) $request->categories);
+            }
+
+            if ($request->filled('designs')) {
+                $query->whereHas('color_design.design', function ($q) use ($request) {
+                    $q->whereIn('id', (array) $request->designs);
+                });
+            }
+
+            if ($request->filled('colors')) {
+                $query->whereHas('color_design.color', function ($q) use ($request) {
+                    $q->whereIn('id', (array) $request->colors);
+                });
+            }
+
+            if ($request->stock == 1) {
+                $query->where('quantity', '>', 0);
+            }
+
+            if ($request->onlyOffer == 1) {
+                $query->whereHas('prices', function ($q) {
+                    $q->where('local', 'تومان')->where('offPrice', '>', 0);
+                });
+            }
+
+            $products = $products->merge($query->get());
+        }
+
+        switch ($request->sort) {
+            case 'cheapest':
+                $products = $products->sortBy(function ($product) {
+                    return $this->finalPrice($product);
+                });
+                break;
+
+            case 'expensive':
+                $products = $products->sortByDesc(function ($product) {
+                    return $this->finalPrice($product);
+                });
+                break;
+
+            case 'popular':
+                $products = $products->sortByDesc(function ($product) {
+                    return $product->grades->sum('grade');
+                });
+                break;
+
+            case 'topSales':
+                $products = $products->sortByDesc(function ($product) {
+                    return $product->orderitems->sum('count');
+                });
+                break;
+
+            default: // newest
+                $products = $products->sortByDesc('created_at');
+                break;
+        }
+
+        if ($request->minPrice || $request->maxPrice) {
+            $min = $request->minPrice ?? 0;
+            $max = $request->maxPrice ?? PHP_INT_MAX;
+
+            $products = $products->filter(function ($product) use ($min, $max) {
+                $price = $this->finalPrice($product);
+                return $price >= $min && $price <= $max;
+            });
+        }
+
+        $products = $products->values();
+
+        $page = $request->get('page', 1);
+        $perPage = 12;
+        $items = $products->forPage($page, $perPage)->values();
+
+        return new LengthAwarePaginator(
+            $items,
+            $products->count(),
+            $perPage,
+            $page,
+            [
+                'path' => route('homeStore.products'),
+                'query' => $request->query(),
+            ]
+        );
     }
 }

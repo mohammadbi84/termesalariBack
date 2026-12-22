@@ -54,7 +54,7 @@ return [
     'view_product' => 'View Product',
     'add_to_cart' => 'Add to Cart',
     'currency' => 'Toman', // or 'IRT' depending on your preference
-
+    'all_products'=>'all products',
 
     'comment' => 'comments',
     'of' => 'of',

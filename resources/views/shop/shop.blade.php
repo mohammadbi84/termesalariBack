@@ -2,9 +2,9 @@
 @section('title', 'فروشگاه ترمه سالاری')
 @section('head')
     @if (app()->getLocale() == 'en')
-    <link rel="stylesheet" href="{{ asset('shop/css/ltr/video.css') }}">
+        <link rel="stylesheet" href="{{ asset('shop/css/ltr/video.css') }}">
     @else
-    <link rel="stylesheet" href="{{ asset('shop/css/video.css') }}">
+        <link rel="stylesheet" href="{{ asset('shop/css/video.css') }}">
     @endif
     <script src="{{ asset('shop/js/scripts.js') }}"></script>
 
@@ -401,13 +401,13 @@
                                                                         </div>
                                                                         <div class="col-3 fs-small">
                                                                             @if (app()->getLocale() == 'en')
-                                                                            <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
-                                                                                alt="Price" width="20px"
-                                                                                height="20px">
+                                                                                <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
+                                                                                    alt="Price" width="20px"
+                                                                                    height="20px">
                                                                             @else
-                                                                            <img src="{{ asset('shop/assets/svgs/price.svg') }}"
-                                                                                alt="Price" width="20px"
-                                                                                height="20px">
+                                                                                <img src="{{ asset('shop/assets/svgs/price.svg') }}"
+                                                                                    alt="Price" width="20px"
+                                                                                    height="20px">
                                                                             @endif
                                                                         </div>
                                                                     </div>
@@ -418,13 +418,13 @@
                                                                         </div>
                                                                         <div class="col-3 fs-small">
                                                                             @if (app()->getLocale() == 'en')
-                                                                            <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
-                                                                                alt="Price" width="20px"
-                                                                                height="20px">
+                                                                                <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
+                                                                                    alt="Price" width="20px"
+                                                                                    height="20px">
                                                                             @else
-                                                                            <img src="{{ asset('shop/assets/svgs/price.svg') }}"
-                                                                                alt="Price" width="20px"
-                                                                                height="20px">
+                                                                                <img src="{{ asset('shop/assets/svgs/price.svg') }}"
+                                                                                    alt="Price" width="20px"
+                                                                                    height="20px">
                                                                             @endif
                                                                         </div>
                                                                     </div>
@@ -605,13 +605,13 @@
                                                                     </div>
                                                                     <div class="col-3 fs-small">
                                                                         @if (app()->getLocale() == 'en')
-                                                                        <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
-                                                                            alt="Price" width="20px"
-                                                                            height="20px">
+                                                                            <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
+                                                                                alt="Price" width="20px"
+                                                                                height="20px">
                                                                         @else
-                                                                        <img src="{{ asset('shop/assets/svgs/price.svg') }}"
-                                                                            alt="Price" width="20px"
-                                                                            height="20px">
+                                                                            <img src="{{ asset('shop/assets/svgs/price.svg') }}"
+                                                                                alt="Price" width="20px"
+                                                                                height="20px">
                                                                         @endif
                                                                     </div>
                                                                 </div>
@@ -622,13 +622,13 @@
                                                                     </div>
                                                                     <div class="col-3 fs-small">
                                                                         @if (app()->getLocale() == 'en')
-                                                                        <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
-                                                                            alt="Price" width="20px"
-                                                                            height="20px">
+                                                                            <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
+                                                                                alt="Price" width="20px"
+                                                                                height="20px">
                                                                         @else
-                                                                        <img src="{{ asset('shop/assets/svgs/price.svg') }}"
-                                                                            alt="Price" width="20px"
-                                                                            height="20px">
+                                                                            <img src="{{ asset('shop/assets/svgs/price.svg') }}"
+                                                                                alt="Price" width="20px"
+                                                                                height="20px">
                                                                         @endif
                                                                     </div>
                                                                 </div>
@@ -684,60 +684,91 @@
                         <h2 class="title m-0">{{ __('main.newest') }}</h2>
                     </div>
                     <div class="">
-                        <a href="/store/tablecloths" class="btn btn-primary">
+                        <a href="{{ route('homeStore.products') }}" class="btn btn-primary">
                             {{ __('main.viewMore') }}
                         </a>
                     </div>
                 </div>
                 <div class="row g-0 p-0 p-md-2">
-                    @foreach ($newestProducts as $key => $product)
+                    @foreach ($newestProducts as $product)
                         @php
-                            $prices = $product->orderitemable->prices->where('local', 'تومان')->first();
-                        @endphp
-                        @php
+                            $prices = $product->prices->where('local', 'تومان')->first();
+
                             $price = 0;
                             $off = 0;
-                            if ($prices->offPrice > 0) {
-                                if ($prices->offType == 'مبلغ') {
-                                    $price = $prices->price - $prices->offPrice;
-                                    $off = $prices->offPrice;
-                                } elseif ($prices->offType == 'درصد') {
-                                    $off = $prices->price * ($prices->offPrice / 100);
-                                    $price = $prices->price - $off;
+
+                            if ($prices) {
+                                if ($prices->offPrice > 0) {
+                                    if ($prices->offType == 'مبلغ') {
+                                        $price = $prices->price - $prices->offPrice;
+                                        $off = $prices->offPrice;
+                                    } elseif ($prices->offType == 'درصد') {
+                                        $off = $prices->price * ($prices->offPrice / 100);
+                                        $price = $prices->price - $off;
+                                    }
+                                } else {
+                                    $price = $prices->price;
                                 }
-                            } else {
-                                $price = $prices->price;
+                            }
+
+                            $comments = $product->comments;
+                            $score = $comments->count() > 0 ? $comments->avg('score') : 0;
+
+                            $firstImage = $product->images->sortBy('ordering')->first();
+                            $imageUrl = $firstImage
+                                ? asset('/storage/' . $firstImage->name)
+                                : asset('/storage/no-image.jpg');
+
+                            $designTitle = optional(optional($product->color_design)->design)->title ?? '';
+                            $colorTitle = optional(optional($product->color_design)->color)->color ?? '';
+                            $categoryTitle = optional($product->category)->title ?? '';
+
+                            $modelName = class_basename($product);
+                            $isFavorite =
+                                Auth::check() && $product->favorites->where('user_id', Auth::id())->count() > 0;
+
+                            $showRoute = '#';
+
+                            switch (get_class($product)) {
+                                case \App\Tablecloth::class:
+                                    $showRoute = route('tablecloth.show', $product->id);
+                                    break;
+                                case \App\Pillow::class:
+                                    $showRoute = route('pillow.show', $product->id);
+                                    break;
+                                case \App\Prayermat::class:
+                                    $showRoute = route('prayermat.show', $product->id);
+                                    break;
+                                case \App\Bedcover::class:
+                                    $showRoute = route('bedcover.show', $product->id);
+                                    break;
+                                case \App\Shoe::class:
+                                    $showRoute = route('shoe.show', $product->id);
+                                    break;
                             }
                         @endphp
-                        @php
-                            $score =
-                                $product->orderitemable->comments->sum('score') /
-                                ($product->orderitemable->comments->count() > 0
-                                    ? $product->orderitemable->comments->count()
-                                    : 1);
-                        @endphp
 
-                        <!-- محصول 1 -->
                         <div class="col-6 col-md-4 col-lg-3 p-1 p-md-2">
                             <div class="product-card">
-                                {{-- <div class="discount-badge">20% تخفیف</div> --}}
                                 <div class="product-image">
-                                    <img src="{{ asset('/storage/' . $product->orderitemable->images->first()->name) }}"
-                                        alt="{{ $product->orderitemable->category->title }}">
+                                    <img src="{{ $imageUrl }}" alt="{{ $categoryTitle }}">
                                 </div>
+
                                 <div class="product-body">
                                     <div class="product-info">
                                         <h3 class="product-title">
-                                            {{ $product->orderitemable->category->title }}
+                                            {{ $categoryTitle }}
                                             {{ __('products.design') }}
-                                            {{ $product->orderitemable->color_design->design->title }}
+                                            {{ $designTitle }}
                                             {{ __('products.color') }}
-                                            {{ $product->orderitemable->color_design->color->color }}
+                                            {{ $colorTitle }}
                                         </h3>
-                                        <p class="product-description m-0">{{ __('product.category') }}
-                                            {{ $product->orderitemable->category->title }}
+
+                                        <p class="product-description m-0">
+                                            {{ __('product.category') }} {{ $categoryTitle }}
                                         </p>
                                     </div>
+
                                     <div class="product-footer">
                                         <div class="price-container">
                                             <div
@@ -747,65 +778,67 @@
                                                         <span class="sell-count d-block">{{ $product->sum }}</span>
                                                         <span class="sell-text">{{ __('main.sell') }}</span>
                                                     </div>
+
                                                     <div class="text-center">
-                                                        <span class="rate-count d-block">{{ $score }}</span>
+                                                        <span class="rate-count d-block">{{ round($score, 1) }}</span>
                                                         <span class="rate-text">{{ __('main.Satisfaction') }}</span>
                                                     </div>
+
                                                     <div class="text-center">
                                                         <span class="rate-count d-block text-danger">
                                                             <a href="#"
-                                                                class="text-decoration-none text-reset favorites-btn @if ($product->orderitemable->favorites->where('user_id', Auth::id())->count() > 0) active @endif"
-                                                                data-image="{{ asset('/storage/' . $product->orderitemable->images->first()->name) }}"
-                                                                data-moddel="{{ substr($product->orderitemable_type, 4) }}"
-                                                                data-design="{{ $product->orderitemable->color_design->design->title ?? '' }}"
-                                                                data-color="{{ $product->orderitemable->color_design->color->color ?? '' }}"
-                                                                data-title="{{ $product->orderitemable->category->title }}"
-                                                                data-price="{{ $prices->price }}"
+                                                                class="text-decoration-none text-reset favorites-btn {{ $isFavorite ? 'active' : '' }}"
+                                                                data-image="{{ $imageUrl }}"
+                                                                data-moddel="{{ $modelName }}"
+                                                                data-design="{{ $designTitle }}"
+                                                                data-color="{{ $colorTitle }}"
+                                                                data-title="{{ $categoryTitle }}"
+                                                                data-price="{{ $prices->price ?? 0 }}"
                                                                 data-pay="{{ $price }}"
                                                                 data-off="{{ $off }}"
-                                                                data-offType="{{ $prices->offType }}"
-                                                                data-local="{{ $prices->local }}"
-                                                                data-id="{{ $product->orderitemable->id }}"
-                                                                data-model="{{ substr($product->orderitemable_type, 4) }}"
-                                                                data-id="{{ $product->orderitemable->id }}"
-                                                                data-model="{{ substr($product->orderitemable_type, 4) }}">
-                                                                <i class="@if ($product->orderitemable->favorites->where('user_id', Auth::id())->count() > 0) fa-solid text-danger @else fa-regular @endif fa-heart"
+                                                                data-offType="{{ $prices->offType ?? '' }}"
+                                                                data-local="{{ $prices->local ?? 'تومان' }}"
+                                                                data-id="{{ $product->id }}"
+                                                                data-model="{{ $modelName }}">
+                                                                <i class="{{ $isFavorite ? 'fa-solid text-danger' : 'fa-regular' }} fa-heart"
                                                                     style="font-size: 18px;"></i>
                                                             </a>
                                                         </span>
                                                         <span class="rate-text">{{ __('main.intrests') }}</span>
                                                     </div>
+
                                                     <div class="text-center">
                                                         <span class="sell-count d-block">
-                                                            <a name="" id=""
+                                                            <a href="#"
                                                                 class="text-decoration-none text-reset compare"
-                                                                href="#" role="button"
-                                                                data-image="{{ asset('/storage/' . $product->orderitemable->images->first()->name) }}"
-                                                                data-moddel="{{ substr($product->orderitemable->category->model, 4) }}"
-                                                                data-design="{{ $product->orderitemable->color_design->design->title ?? '' }}"
-                                                                data-color="{{ $product->orderitemable->color_design->color->color ?? '' }}"
-                                                                data-title="{{ $product->orderitemable->category->title }}"
-                                                                data-price="{{ $prices->price }}"
+                                                                data-image="{{ $imageUrl }}"
+                                                                data-moddel="{{ $modelName }}"
+                                                                data-design="{{ $designTitle }}"
+                                                                data-color="{{ $colorTitle }}"
+                                                                data-title="{{ $categoryTitle }}"
+                                                                data-price="{{ $prices->price ?? 0 }}"
                                                                 data-pay="{{ $price }}"
                                                                 data-off="{{ $off }}"
-                                                                data-offType="{{ $prices->offType }}"
-                                                                data-local="{{ $prices->local }}"
-                                                                data-id="{{ $product->orderitemable->id }}"
-                                                                data-model="{{ substr($product->orderitemable->category->model, 4) }}"><i
-                                                                    class="fa-solid fa-shuffle"></i></a>
+                                                                data-offType="{{ $prices->offType ?? '' }}"
+                                                                data-local="{{ $prices->local ?? 'تومان' }}"
+                                                                data-id="{{ $product->id }}"
+                                                                data-model="{{ $modelName }}">
+                                                                <i class="fa-solid fa-shuffle"></i>
+                                                            </a>
                                                         </span>
                                                         <span class="rate-text">{{ __('main.compareWord') }}</span>
                                                     </div>
                                                 </div>
+
                                                 <div class="d-flex flex-column">
-                                                    @if ($prices->offPrice > 0)
-                                                        <div class="row g-0 ">
+                                                    @if ($prices && $prices->offPrice > 0)
+                                                        <div class="row g-0">
                                                             <div class="col-8 text-primary text-start ps-1">
                                                                 <del
                                                                     class="product-price-off">{{ number_format($prices->price) }}</del>
                                                             </div>
-                                                            <div class="col-4"><span
-                                                                    class="badge bg-primary product-off">
+                                                            <div class="col-4">
+                                                                <span class="badge bg-primary product-off">
                                                                     @if ($prices->offType == 'مبلغ')
                                                                         {{ round(($prices->offPrice * 100) / $prices->price, 0) }}%
                                                                     @elseif($prices->offType == 'درصد')
@@ -814,75 +847,59 @@
                                                                 </span>
                                                             </div>
                                                         </div>
-                                                        <div class="row g-0 ">
+
+                                                        <div class="row g-0">
                                                             <div class="col-9 product-price text-start ps-1">
-                                                                @if ($prices->offType == 'مبلغ')
-                                                                    {{ number_format($prices->price - $prices->offPrice) }}
-                                                                @elseif($prices->offType == 'درصد')
-                                                                    {{ number_format($prices->price - $prices->price * ($prices->offPrice / 100)) }}
-                                                                @endif
+                                                                {{ number_format($price) }}
                                                             </div>
                                                             <div class="col-3 fs-small">
                                                                 @if (app()->getLocale() == 'en')
-                                                                <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
-                                                                    alt="Price" width="20px" height="20px">
+                                                                    <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
+                                                                        alt="Price" width="20" height="20">
                                                                 @else
-                                                                <img src="{{ asset('shop/assets/svgs/price.svg') }}"
-                                                                    alt="Price" width="20px" height="20px">
+                                                                    <img src="{{ asset('shop/assets/svgs/price.svg') }}"
+                                                                        alt="Price" width="20" height="20">
                                                                 @endif
                                                             </div>
                                                         </div>
-                                                    @else
-                                                        <span class="price">{{ number_format($prices->price) }}
+                                                    @elseif ($prices)
+                                                        <span class="price">
+                                                            {{ number_format($prices->price) }}
                                                             @if (app()->getLocale() == 'en')
-                                                            <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
-                                                                alt="Price" width="20px" height="20px">
+                                                                <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
+                                                                    alt="Price" width="20" height="20">
                                                             @else
-                                                            <img src="{{ asset('shop/assets/svgs/price.svg') }}"
-                                                                alt="Price" width="20px" height="20px">
+                                                                <img src="{{ asset('shop/assets/svgs/price.svg') }}"
+                                                                    alt="Price" width="20" height="20">
                                                             @endif
                                                         </span>
+                                                    @else
+                                                        <span class="price">تماس بگیرید</span>
                                                     @endif
-
                                                 </div>
                                             </div>
+
                                             <div class="row g-0 w-100 product-footer-outrange">
                                                 <div class="col-3 ps-2">
                                                     <button
-                                                        class="buy-button add-to-cart @if ($product->orderitemable->quantity != 0) addToCart @endif"
-                                                        data-image="{{ asset('/storage/' . $product->orderitemable->images->first()->name) }}"
-                                                        data-id="{{ $product->orderitemable->id }}"
-                                                        data-moddel="{{ substr($product->orderitemable_type, 4) }}"
-                                                        data-design="{{ $product->orderitemable->color_design->design->title ?? '' }}"
-                                                        data-color="{{ $product->orderitemable->color_design->color->color ?? '' }}"
-                                                        data-title="{{ $product->orderitemable->category->title }}"
-                                                        data-price="{{ $prices->price }}"
+                                                        class="buy-button add-to-cart {{ $product->quantity != 0 ? 'addToCart' : '' }}"
+                                                        data-image="{{ $imageUrl }}" data-id="{{ $product->id }}"
+                                                        data-moddel="{{ $modelName }}"
+                                                        data-design="{{ $designTitle }}"
+                                                        data-color="{{ $colorTitle }}"
+                                                        data-title="{{ $categoryTitle }}"
+                                                        data-price="{{ $prices->price ?? 0 }}"
                                                         data-pay="{{ $price }}" data-off="{{ $off }}"
-                                                        data-offType="{{ $prices->offType }}"
-                                                        data-local="{{ $prices->local }}"><i
-                                                            class="fa-solid fa-cart-plus"></i>
+                                                        data-offType="{{ $prices->offType ?? '' }}"
+                                                        data-local="{{ $prices->local ?? 'تومان' }}">
+                                                        <i class="fa-solid fa-cart-plus"></i>
                                                     </button>
                                                 </div>
+
                                                 <div class="col-9 pe-2">
                                                     <a class="buy-button text-decoration-none"
-                                                        href="
-                                                        @switch($product->orderitemable_type)
-                                                              @case('App\Tablecloth')
-                                                                {{ route('tablecloth.show', [$product->orderitemable->id]) }}
-                                                                @break
-                                                              @case('App\Pillow')
-                                                                {{ route('pillow.show', [$product->orderitemable->id]) }}
-                                                                @break
-                                                              @case('App\Prayermat')
-                                                                {{ route('prayermat.show', [$product->orderitemable->id]) }}
-                                                                @break
-                                                              @case('App\Bedcover')
-                                                                {{ route('bedcover.show', [$product->orderitemable->id]) }}
-                                                                @break
-                                                              @case('App\Shoe')
-                                                                {{ route('shoe.show', [$product->orderitemable->id]) }}
-                                                                @break
-                                                        @endswitch">{{ __('main.view') }}
+                                                        href="{{ $showRoute }}">
+                                                        {{ __('main.view') }}
                                                     </a>
                                                 </div>
                                             </div>
@@ -1044,21 +1061,21 @@
                                                                     {{ $prices->price - $prices->price * ($prices->offPrice / 100) }}
                                                                 @endif
                                                                 @if (app()->getLocale() == 'en')
-                                                                <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
-                                                                    alt="Price" width="20px" height="20px">
+                                                                    <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
+                                                                        alt="Price" width="20px" height="20px">
                                                                 @else
-                                                                <img src="{{ asset('shop/assets/svgs/price.svg') }}"
-                                                                    alt="Price" width="20px" height="20px">
+                                                                    <img src="{{ asset('shop/assets/svgs/price.svg') }}"
+                                                                        alt="Price" width="20px" height="20px">
                                                                 @endif
                                                             </span>
                                                         @else
                                                             <span class="price">{{ number_format($prices->price) }}
                                                                 @if (app()->getLocale() == 'en')
-                                                                <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
-                                                                    alt="Price" width="20px" height="20px">
+                                                                    <img src="{{ asset('shop/assets/svgs/price_e.svg') }}"
+                                                                        alt="Price" width="20px" height="20px">
                                                                 @else
-                                                                <img src="{{ asset('shop/assets/svgs/price.svg') }}"
-                                                                    alt="Price" width="20px" height="20px">
+                                                                    <img src="{{ asset('shop/assets/svgs/price.svg') }}"
+                                                                        alt="Price" width="20px" height="20px">
                                                                 @endif
                                                             </span>
                                                         @endif
@@ -1258,14 +1275,18 @@
                         <ul class="splide__list">
                             @foreach ($articles as $key => $article)
                                 @php
-                                    $articlePreview = \Illuminate\Support\Str::limit(strip_tags($article->body ?? ''), 90);
+                                    $articlePreview = \Illuminate\Support\Str::limit(
+                                        strip_tags($article->body ?? ''),
+                                        90,
+                                    );
                                 @endphp
                                 <li class="splide__slide article-slide">
                                     <div class="product-div p-2">
                                         <a href="{{ route('article.show', [$article]) }}" class="article-card"
                                             aria-label="{{ $article->title }}">
                                             <div class="article-card__image-wrap">
-                                                <img class="article-card__image" src="{{ 'storage/' . $article->image }}"
+                                                <img class="article-card__image"
+                                                    src="{{ 'storage/' . $article->image }}"
                                                     alt="{{ $article->title }}" />
                                             </div>
                                             <div class="article-card__body">
@@ -1861,7 +1882,8 @@
                 // بروزرسانی تعداد
                 let count = parseInt($badge.text()) || 0;
                 $badge.text(count > 0 ? count - 1 : 0);
-                $badge2.html(count > 0 ? count - 1 + " {{__('products.products')}} " : 0 + " {{__('products.products')}} ");
+                $badge2.html(count > 0 ? count - 1 + " {{ __('products.products') }} " : 0 +
+                    " {{ __('products.products') }} ");
 
                 return "removed";
             }
@@ -1869,7 +1891,7 @@
                 // افزایش عدد
                 let count = parseInt($badge.text()) || 0;
                 $badge.text(count + 1);
-                $badge2.html(count + 1 + " {{__('products.products')}} ");
+                $badge2.html(count + 1 + " {{ __('products.products') }} ");
 
                 const newItem = `
                 <div class="favorites-item"
@@ -1956,7 +1978,7 @@
                 success: function(data) {
                     document.querySelector(".compare-badge").textContent = data;
                     document.querySelector(".compare-items-count").textContent = data +
-                        " {{__('products.products')}}";
+                        " {{ __('products.products') }}";
                     const $compList = $("#navbarCompareList"); // لیست داخل منو
                     const exists = $compList.find(
                         `.compare-item[data-id="${id}"][data-model="${model}"]`);

@@ -122,7 +122,7 @@
                     @csrf
                     <div class="mb-5 mt-4">
                         <div class="autocomplete mb-3 {{ old('email') ? 'filled' :'' }}" id="autocompleteBoxemail">
-                            <input type="email" id="searchInputemail" class="" name="email"
+                            <input type="text" id="searchInputemail" class="" name="email"
                                 oninput="nameinput('email')" value="{{ old('email') }}">
                             <label for="searchInputemail">{{ __('auth.emailOrMobileLabel') }}</label>
                             <span class="clear-btn" id="clearBtn_email" onclick="clearInput('email')">×</span>

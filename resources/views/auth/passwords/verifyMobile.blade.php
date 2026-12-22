@@ -102,9 +102,9 @@
                 <h4 class="mb-4">{{ __("auth.changePasswordTitle") }}</h4>
                 {{-- <p class="text-justify text-muted mb-5">اطلاعات مربوط به بازیابی رمز عبور به ایمیل/شماره موبایل شما ارسال
                     خواهد شد</p> --}}
-                <form action="{{ route('password.updatePassword') }}" method="post">
+                <form action="{{ route('forgetPasswordMobile.verify') }}" method="post">
                     @csrf
-                    <input type="hidden" name="token" value="{{ $token }}">
+                    {{-- <input type="hidden" name="token" value="{{ $token }}"> --}}
                     <div class="mb-5 mt-4">
                         <div class="autocomplete mb-3 {{ old('verify_code') ? 'filled' :'' }}"
                             id="autocompleteBoxverify_code">

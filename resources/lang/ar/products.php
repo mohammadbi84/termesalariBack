@@ -54,6 +54,7 @@ return [
     'view_product' => 'عرض المنتج',
     'add_to_cart' => 'أضف إلى السلة',
     'currency' => 'تومان',
+    'all_products'=>'جميع المنتجات',
 
     'comment' => 'تعليقات',
     'of' => 'من',

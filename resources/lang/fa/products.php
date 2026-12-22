@@ -54,6 +54,7 @@ return [
     'view_product' => 'مشاهده محصول',
     'add_to_cart' => 'افزودن به سبد خرید',
     'currency' => 'تومان',
+    'all_products'=>'همه محصولات',
 
 
 

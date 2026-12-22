@@ -131,9 +131,9 @@
                     خواهد شد</p> --}}
                 <form action="{{ route('password.updatePassword') }}" method="post">
                     @csrf
-                    <input type="hidden" name="token" value="{{ $token }}">
+                    {{-- <input type="hidden" name="token" value="{{ $token }}"> --}}
                     <div class="mb-5 mt-4">
-                        <div class="autocomplete mb-3 {{ old('mobile') ? 'filled' :'' }}" id="autocompleteBoxmobile">
+                        <div class="autocomplete mb-3 {{ old('mobile',$user->mobile) ? 'filled' :'' }}" id="autocompleteBoxmobile">
                             <input type="mobile" id="searchInputmobile" class="" name="mobile"
                                 oninput="nameinput('mobile')" value="{{ $user->mobile ?? old('mobile') }}">
                             <label for="searchInputmobile">{{ __('شماره موبایل') }}</label>

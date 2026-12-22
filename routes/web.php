@@ -35,6 +35,11 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
+Route::get('/store/products', 'HomestoreController@allProducts')->name('homeStore.products');
+
+Route::get('/store/products/filter', 'HomestoreController@productsFilter')->name('homeStore.products.filter');
+
+
 Route::get('/change-lang/{lang}', 'LanguageController@change')
     ->name('change.lang');
 
@@ -338,7 +343,7 @@ Route::post('bookmark/change-visibility', [BookmarkController::class, 'changeVis
     ->name('bookmark.changeVisibility');
 Route::post('/upload-image', [BookmarkController::class, 'upload']);
 
-Route::resource('agency',"AgencyController");
+Route::resource('agency', "AgencyController");
 Route::delete('/agency/delete-main-image/{agency}', [AgencyController::class, 'deleteMainImage'])->name('agency.deleteMainImage');
 Route::delete('/agency/delete-slider-image/{sliderImage}', [AgencyController::class, 'deleteSliderImage'])->name('agency.deleteSliderImage');
 Route::get('/get-cities-by-province/{province}', [AgencyController::class, 'getByProvince'])->name('get.cities.by.province');
@@ -348,32 +353,32 @@ Route::get('/get-cities-by-province/{province}', [AgencyController::class, 'getB
 Route::resource('generation', 'GenerationController');
 
 // mission
-Route::get('/mission',[MissionSectionController::class, 'edit'])->name('mission.edit');
-Route::post('/mission/update',[MissionSectionController::class, 'update'])->name('mission.update');
+Route::get('/mission', [MissionSectionController::class, 'edit'])->name('mission.edit');
+Route::post('/mission/update', [MissionSectionController::class, 'update'])->name('mission.update');
 
 
 // product-authenticity
-Route::get('/authenticity',[ProductAuthenticitySectionController::class, 'edit'])->name('product-authenticity.edit');
-Route::post('/authenticity/update',[ProductAuthenticitySectionController::class, 'update'])->name('product-authenticity.update');
+Route::get('/authenticity', [ProductAuthenticitySectionController::class, 'edit'])->name('product-authenticity.edit');
+Route::post('/authenticity/update', [ProductAuthenticitySectionController::class, 'update'])->name('product-authenticity.update');
 
 
 // Certificate
-Route::get('/certificate',[CertificateSectionController::class, 'edit'])->name('certificate.edit');
-Route::post('/certificate/update',[CertificateSectionController::class, 'update'])->name('certificate.update');
-Route::delete('/certificates/delete/{id}', [CertificateSectionController::class,'delete']);
+Route::get('/certificate', [CertificateSectionController::class, 'edit'])->name('certificate.edit');
+Route::post('/certificate/update', [CertificateSectionController::class, 'update'])->name('certificate.update');
+Route::delete('/certificates/delete/{id}', [CertificateSectionController::class, 'delete']);
 
 
 // trust
-Route::get('/trust',[TrustSectionController::class, 'edit'])->name('trust.edit');
-Route::post('/trust/update',[TrustSectionController::class, 'update'])->name('trust.update');
+Route::get('/trust', [TrustSectionController::class, 'edit'])->name('trust.edit');
+Route::post('/trust/update', [TrustSectionController::class, 'update'])->name('trust.update');
 
 // client (مشتری ها)
 Route::resource('client', 'ClientController');
 
 
 // video
-Route::get('/video',[MainvideoController::class, 'edit'])->name('video.edit');
-Route::post('/video/update',[MainvideoController::class, 'update'])->name('video.update');
+Route::get('/video', [MainvideoController::class, 'edit'])->name('video.edit');
+Route::post('/video/update', [MainvideoController::class, 'update'])->name('video.update');
 
 
 // posts
